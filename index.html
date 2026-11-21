@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Motor 3.0 TDI CRCA: pregled tržišta</title>
 <meta name="description" content="Rabljeni i remontirani motori, glave i dijelovi za Audi Q7 4L, VW Touareg 7P i Porsche Cayenne 92A (180 kW). Ponude iz 15 država, pregledano 21.11.2026.">
+<meta name="robots" content="noindex">
 <meta name="theme-color" content="#15181c">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="hr_HR">
@@ -112,15 +113,6 @@ tr.no td:first-child{box-shadow:inset 4px 0 0 var(--or)}
 .notes .pane h3{margin-bottom:6px}
 .notes .pane p{font-size:15px;color:var(--ink);margin:0}
 footer{border-top:1px solid var(--line);padding:18px 0 28px;font-size:13px;color:var(--mute)}
-body.locked>:not(.lock){display:none!important}
-.lock{display:none;min-height:100vh;place-items:center;padding:24px 16px;background-color:var(--hero);background-image:repeating-linear-gradient(0deg,transparent 0 31px,rgba(255,255,255,.05) 31px 32px),repeating-linear-gradient(90deg,transparent 0 31px,rgba(255,255,255,.05) 31px 32px)}
-body.locked .lock{display:grid}
-.lock form{background:#1d2126;border:1px solid rgba(255,255,255,.12);border-radius:14px;padding:28px 24px;display:grid;gap:12px;width:min(100%,360px);color:var(--hink)}
-.lock h1{font-size:24px;margin:0;letter-spacing:-.01em}
-.lock p{margin:0;color:var(--hmute);font-size:15px}
-.lock input{font:inherit;font-size:24px;letter-spacing:.35em;text-align:center;min-height:54px;border-radius:10px;border:1px solid rgba(255,255,255,.2);background:#111418;color:#fff}
-.lock button{font:inherit;font-size:17px;font-weight:500;min-height:50px;border-radius:10px;border:0;background:var(--or);color:#fff;cursor:pointer}
-.lock .err{color:#ff8a65;font-size:14px;min-height:20px}
 .hero h1,h2,.kpi b,.pick .n,.lock h1{font-family:"Barlow Condensed","Arial Narrow",Arial,sans-serif;font-weight:700;letter-spacing:0}
 @media(max-width:860px){.hgrid{grid-template-columns:1fr}.draw{max-width:460px;order:-1}}
 @media(max-width:600px){.kpi{grid-template-columns:1fr 1fr}table{font-size:13px}th,td{padding:8px}.fig{height:260px}.hero p.sub{font-size:16px}}
@@ -153,8 +145,7 @@ footer{border-color:#ccc;padding:8px 0 0}.pw-print{display:inline}
 @media(prefers-reduced-motion:no-preference){.tab.on{animation:in .25s ease both}@keyframes in{from{opacity:0;transform:translateY(6px)}}.piston{animation:pump 2.4s ease-in-out infinite}.piston.b{animation-delay:-1.2s}@keyframes pump{50%{transform:translateY(10px)}}}
 </style>
 </head>
-<body class="locked">
-<div class="lock"><form id="lf" autocomplete="off"><h1>Motor 3.0 TDI CRCA</h1><p>Pregled tržišta, rabljeni i remontirani motori te dijelovi. Upiši šifru za pristup.</p><input id="pw" type="password" inputmode="numeric" maxlength="8" aria-label="Šifra" autofocus><button type="submit">Otvori pregled</button><p class="err" id="pe"></p></form></div>
+<body>
 
 <header class="hero">
 <div class="wrap">
@@ -303,11 +294,6 @@ footer{border-color:#ccc;padding:8px 0 0}.pw-print{display:inline}
 
 <script>
 {
-const unlock=()=>document.body.classList.remove('locked');
-try{if(sessionStorage.getItem('crca-ok')==='1')unlock()}catch(e){}
-const pw=document.getElementById('pw'),pe=document.getElementById('pe');
-document.getElementById('lf').addEventListener('submit',e=>{e.preventDefault();if(pw.value.trim()==='0000'){try{sessionStorage.setItem('crca-ok','1')}catch(x){}unlock();window.dispatchEvent(new Event('resize'))}else{pe.textContent='Pogrešna šifra.';pw.select()}});
-pw.addEventListener('input',()=>{pe.textContent=''});
 const C={komplet:['Rabljeni kompletan','var(--or)'],remont:['Remontiran','var(--bl)'],goli:['Rabljeni goli','var(--vi)'],glava:['Glava','var(--gr)'],dio:['Dio','var(--gr)'],auto:['Auto donor','#6f747b']};
 const D=[
 // cat, name, seller/place, ctry, price(total €), priceText, km, dist, warranty, note, url, rank
